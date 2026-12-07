@@ -1,5 +1,11 @@
+const path = require('path');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  webpack: (config) => {
+    config.resolve.alias['@'] = path.join(__dirname, 'src');
+    return config;
+  },
   // BUG-SEC-008 FIX: Disable source maps in production to prevent source code exposure
   productionBrowserSourceMaps: false,
   output: 'standalone',
