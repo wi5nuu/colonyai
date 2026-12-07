@@ -19,11 +19,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build JOSS paper PDF
-        uses: openjournals/inara@v0.1.8
-        with:
-          paper-path: paper.md
-          journal: joss
+      - name: Build JOSS paper PDF using openjournals/inara
+        run: |
+          docker run --rm \
+            --volume "$PWD:/data" \
+            --user "$(id -u):$(id -g)" \
+            --env JOURNAL=joss \
+            openjournals/inara \
+            -o pdf paper.md
 
       - name: Upload compiled paper PDF
         uses: actions/upload-artifact@v4
